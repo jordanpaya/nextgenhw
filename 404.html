@@ -772,7 +772,10 @@
   });
 
   var sheet = document.querySelector('main');
-  function heroCheck() { heroVisible = sheet.getBoundingClientRect().top > 0; }
+  var heroEl = document.getElementById('top');
+  // Once the sheet covers the hero, hide it outright. It stays pinned under the whole page, and at the very bottom
+  // (sheet gone, footer stage showing) the browser was still compositing its ring of animated letters under the stage.
+  function heroCheck() { heroVisible = sheet.getBoundingClientRect().top > 0; heroEl.style.visibility = heroVisible ? '' : 'hidden'; }
   window.addEventListener('scroll', heroCheck, { passive: true }); heroCheck();
   var clock = new THREE.Clock(), painted = false;
   function loop() {
