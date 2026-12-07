@@ -58,3 +58,12 @@
   var tt = document.getElementById('totop');
   if (tt) tt.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
 })();
+
+// ---- breakout speaker cards: the bio rises over the photo on hover (CSS) and on click or tap (here) ----
+document.querySelectorAll('.spk').forEach(function (c) {
+  var b = c.querySelector('.biobtn');
+  c.addEventListener('click', function () {
+    var open = c.classList.toggle('open');
+    if (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.querySelector('span').textContent = open ? 'Hide bio' : 'Read bio'; }
+  });
+});
