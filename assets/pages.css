@@ -135,7 +135,7 @@ section.block + section.block { padding-top: 0; }
 .spk { border-radius: 22px; overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 50px -30px rgba(23,20,26,0.35); display: flex; flex-direction: column; }
 .spk { cursor: pointer; position: relative; }
 .spk .ph { position: relative; overflow: hidden; }
-.spk img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 44%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.spk img { display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; object-position: 50% 56%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 /* the bio stays folded away and rises over the whole card (photo and text; the button stays on top) on hover (mouse) or on click / tap; no layout shift */
 .spk .bio { position: absolute; inset: 0; margin: 0; display: flex; align-items: flex-end; padding: 20px 18px 70px; font-size: 13.5px; line-height: 1.55; color: #fff;
   background: linear-gradient(to top, rgba(23,20,26,0.96) 0%, rgba(23,20,26,0.94) 58%, rgba(23,20,26,0.72) 74%, rgba(23,20,26,0.3) 100%);   /* her face stays visible, only lightly dimmed; the text sits on the dark lower part */
@@ -143,9 +143,9 @@ section.block + section.block { padding-top: 0; }
 .spk .bio i { font-style: italic; }
 .spk.open .bio { opacity: 1; transform: none; }
 .spk.open img { transform: scale(1.04); }
-.spk .tx { padding: 18px 18px 20px; }
+.spk .tx { padding: 16px 18px 18px; }
 .spk .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); }
-.spk h3 { margin-top: 6px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+.spk h3 { margin-top: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
 .spk .role { margin-top: 5px; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--ink-2); }
 .spk .biobtn { position: relative; z-index: 2; margin-top: 14px; display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px 9px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: none; font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); cursor: pointer; transition: background .25s ease, color .25s ease, border-color .25s ease; }
 .spk .biobtn i { position: relative; width: 10px; height: 10px; }
