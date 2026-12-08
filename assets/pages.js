@@ -9,7 +9,7 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // countdown (days only, used in the footer band)
-  var doors = new Date('2027-01-23T09:00:00-08:00');
+  var doors = new Date('2027-01-23T09:30:00-08:00');
   var el = document.getElementById('cta-days');
   if (el) el.textContent = Math.max(0, Math.floor((doors - new Date()) / 86400000));
 
