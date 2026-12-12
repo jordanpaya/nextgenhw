@@ -143,7 +143,9 @@ section.block + section.block { padding-top: 0; }
 .spk .bio i { font-style: italic; }
 .spk.open .bio { opacity: 1; transform: none; }
 .spk.open img { transform: scale(1.04); }
-.spk .tx { padding: 16px 18px 18px; }
+.spk .tx { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }   /* button pinned to the card bottom so cards with shorter roles line up and the bio never runs under it */
+.spk .tx .biobtn { margin-top: auto; }
+.spk .tx .role { margin-bottom: 14px; }
 .spk .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); }
 .spk h3 { margin-top: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
 .spk .role { margin-top: 5px; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--ink-2); }
