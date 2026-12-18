@@ -29,10 +29,13 @@
         setTimeout(function () { d.classList.remove('closing'); d.close(); }, 190);
       };
       d.querySelector('.x').addEventListener('click', shut);
+      d.querySelectorAll('.opt').forEach(function (o) {   // analytics (PostHog is only loaded on the public site)
+        o.addEventListener('click', function () { if (window.posthog && window.posthog.capture) window.posthog.capture('ticket_option_clicked', { option: o.querySelector('span').textContent }); });
+      });
       d.addEventListener('click', function (e) { if (e.target === d) shut(); });   // click on the dimmed backdrop
       d.addEventListener('cancel', function (e) { e.preventDefault(); shut(); });   // Esc
     }
-    if (!d.open) { d.showModal(); d.querySelector('.opt').blur(); d.focus(); }
+    if (!d.open) { d.showModal(); d.querySelector('.opt').blur(); d.focus(); if (window.posthog && window.posthog.capture) window.posthog.capture('tickets_popup_opened'); }
     return true;
   };
   document.querySelectorAll('[data-tickets]').forEach(function (a) {

@@ -468,6 +468,17 @@
   .tix .opt:hover i { transform: translateX(3px); }
   @media (prefers-reduced-motion: reduce) { .tix[open], .tix[open]::backdrop, .tix.closing, .tix.closing::backdrop { animation: none; } }
 </style>
+<script>
+(function () {
+  if (!/(^|\.)nextgenhw\.com$/.test(location.hostname)) return;   // never from localhost or a copy of the page
+  var s = document.createElement('script'); s.async = true; s.src = 'https://us-assets.i.posthog.com/static/array.js';
+  s.onload = function () {
+    if (!window.posthog || !window.posthog.init) return;
+    window.posthog.init('phc_BbjDCKCSSCFgdTd43sbEy7v4Lk5vpuSa7uS8rUaqPacT', { api_host: 'https://us.i.posthog.com', defaults: '2025-05-24', person_profiles: 'identified_only', persistence: 'memory', disable_session_recording: true });
+  };
+  document.head.appendChild(s);
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -666,10 +677,13 @@
         setTimeout(function () { d.classList.remove('closing'); d.close(); }, 190);
       };
       d.querySelector('.x').addEventListener('click', shut);
+      d.querySelectorAll('.opt').forEach(function (o) {   // analytics (PostHog is only loaded on the public site)
+        o.addEventListener('click', function () { if (window.posthog && window.posthog.capture) window.posthog.capture('ticket_option_clicked', { option: o.querySelector('span').textContent }); });
+      });
       d.addEventListener('click', function (e) { if (e.target === d) shut(); });   // click on the dimmed backdrop
       d.addEventListener('cancel', function (e) { e.preventDefault(); shut(); });   // Esc
     }
-    if (!d.open) { d.showModal(); d.querySelector('.opt').blur(); d.focus(); }
+    if (!d.open) { d.showModal(); d.querySelector('.opt').blur(); d.focus(); if (window.posthog && window.posthog.capture) window.posthog.capture('tickets_popup_opened'); }
     return true;
   };
   document.querySelectorAll('[data-tickets]').forEach(function (a) {
