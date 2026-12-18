@@ -1,10 +1,43 @@
 // Shared behaviour for the subpages. Mirrors the relevant parts of nextgen-site.html.
 (function () {
   // ===== SITE CONFIG: keep in sync with TICKET_URL in nextgen-site.html =====
-  var TICKET_URL = '';
+  var TICKET_URL = 'tickets.html';
   if (TICKET_URL) {
-    document.querySelectorAll('[data-tickets]').forEach(function (a) { a.href = TICKET_URL; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = 'Buy tickets <span class="arr">&rarr;</span>'; });
+    document.querySelectorAll('[data-tickets]').forEach(function (a) { a.href = TICKET_URL; a.innerHTML = 'Buy tickets <span class="arr">&rarr;</span>'; });
   }
+
+  // ---- tickets popup: every [data-tickets] button opens the three ways to pay (tickets.html stays as the no-script fallback) ----
+  var TICKET_OPTS = [
+    ['Pay with Credit Card', 'https://checkout.square.site/merchant/MLBTPGWGXWFQ3/checkout/EEKWIXOOVRX2FBENN62RDCIL'],
+    ['Pay with HW ID', 'https://docs.google.com/forms/d/e/1FAIpQLSeqC_R7eZuQzWXR0WNGf4TdF12-1137M-4U4_euRu71SjvRXg/viewform'],
+    ['HW Faculty/Staff', 'https://docs.google.com/forms/d/e/1FAIpQLScDv1038Rn1WmRzufsBUGuBR-7I25ZBAewjD2oISlVutrTdng/viewform']
+  ];
+  window.ngTickets = function () {
+    var d = document.getElementById('tix');
+    if (!d) {
+      d = document.createElement('dialog');
+      if (!d.showModal) return false;
+      d.id = 'tix'; d.className = 'tix'; d.tabIndex = -1; d.setAttribute('aria-labelledby', 'tix-h');
+      d.innerHTML = '<div class="in"><div class="hd"><div><h2 id="tix-h">Buy tickets</h2><p class="sub">Choose how you would like to pay.</p></div>' +
+        '<button class="x" type="button" aria-label="Close">&times;</button></div><div class="opts">' +
+        TICKET_OPTS.map(function (o) { return '<a class="opt" href="' + o[1] + '" target="_blank" rel="noopener"><span>' + o[0] + '</span><i aria-hidden="true">&rarr;</i></a>'; }).join('') +
+        '</div></div>';
+      document.body.appendChild(d);
+      var shut = function () {   // fade out, then close
+        if (d.classList.contains('closing')) return;
+        d.classList.add('closing');
+        setTimeout(function () { d.classList.remove('closing'); d.close(); }, 190);
+      };
+      d.querySelector('.x').addEventListener('click', shut);
+      d.addEventListener('click', function (e) { if (e.target === d) shut(); });   // click on the dimmed backdrop
+      d.addEventListener('cancel', function (e) { e.preventDefault(); shut(); });   // Esc
+    }
+    if (!d.open) { d.showModal(); d.querySelector('.opt').blur(); d.focus(); }
+    return true;
+  };
+  document.querySelectorAll('[data-tickets]').forEach(function (a) {
+    a.addEventListener('click', function (e) { if (window.ngTickets()) e.preventDefault(); });
+  });
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

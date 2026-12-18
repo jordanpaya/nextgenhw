@@ -151,11 +151,11 @@
   .glyph {
     position: absolute; left: 50%; top: 38%; width: 0; height: 0; display: grid; place-items: center;
     font-family: var(--sans); font-weight: 700; font-size: 10vh; line-height: 1; color: var(--ink); letter-spacing: 0;
-    transform: rotateY(var(--a)) translateZ(var(--r)) rotateY(var(--flip)); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    transform: rotateY(var(--a)) translateZ(var(--r)) rotateY(var(--flip)) scaleX(var(--mx, 1)); backface-visibility: hidden; -webkit-backface-visibility: hidden;
     animation: ghalf 30s linear var(--d) infinite; will-change: opacity;
   }
   .glyph.dot { font-size: 4vh; }
-  .persp.back .glyph { color: #9a949e; }
+  .persp.back .glyph { color: #9a949e; --mx: -1; }   /* far side is mirrored like the back of a real band, so the word still reads as NEXTGEN seen from behind instead of the scrambled NEGTXEN (Dec 17) */
   /* each copy shows its own half of the ring: the front copy while the letter is within 90deg of the camera, the back copy otherwise */
   @keyframes ghalf { 0%, 30% { opacity: 1; visibility: visible; } 30.1%, 69.9% { opacity: 0; visibility: hidden; } 70%, 100% { opacity: 1; visibility: visible; } }
   @keyframes ghalfback { 0%, 19.9% { opacity: 0; visibility: hidden; } 20%, 80% { opacity: 1; visibility: visible; } 80.1%, 100% { opacity: 0; visibility: hidden; } }
@@ -443,6 +443,29 @@
     .pill.cta, .pill.cta::before, .pill.cta::after { animation: none !important; }
     html { scroll-behavior: auto; }
   }
+  /* tickets popup (Dec 17, 2026): the three ways to pay, opened by every [data-tickets] button. Same block in nextgen-site.html and assets/pages.css */
+  .tix { border: 0; padding: 0; margin: auto; width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; border-radius: 28px; background: var(--paper, #faf7f5); color: var(--ink, #17141a); box-shadow: 0 40px 100px -30px rgba(23,20,26,0.6); font-family: var(--sans, 'Poppins', sans-serif); }
+  .tix::backdrop { background: rgba(23,20,26,0.32); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .tix:focus { outline: none; }
+  .tix[open] { animation: tixin .5s cubic-bezier(.2,.7,.2,1) both; }
+  .tix[open]::backdrop { animation: tixfade .5s ease both; }
+  .tix.closing { animation: tixout .2s ease both; }
+  .tix.closing::backdrop { animation: tixfade .2s ease reverse both; }
+  @keyframes tixin { from { opacity: 0; transform: translateY(16px); } }
+  @keyframes tixout { to { opacity: 0; transform: translateY(8px); } }
+  @keyframes tixfade { from { opacity: 0; } }
+  .tix .in { padding: 28px; }
+  .tix .hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .tix h2 { font-weight: 800; font-size: 28px; line-height: 1.05; letter-spacing: -0.02em; margin: 0; }
+  .tix .sub { margin: 8px 0 0; font-size: 14.5px; color: rgba(23,20,26,0.62); }
+  .tix .x { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(23,20,26,0.07); color: inherit; font-size: 20px; line-height: 1; cursor: pointer; display: grid; place-items: center; font-family: inherit; }
+  .tix .x:hover { background: rgba(23,20,26,0.14); }
+  .tix .opts { display: grid; gap: 10px; margin-top: 22px; }
+  .tix .opt { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px 18px 24px; border-radius: 18px; background: var(--ink, #17141a); color: #fff; text-decoration: none; font-weight: 600; font-size: 17px; transition: transform .2s ease, box-shadow .2s ease; }
+  .tix .opt:hover, .tix .opt:focus-visible { transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgba(23,20,26,0.6); }
+  .tix .opt i { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--ink, #17141a); display: grid; place-items: center; font-style: normal; font-size: 16px; transition: transform .2s ease; }
+  .tix .opt:hover i { transform: translateX(3px); }
+  @media (prefers-reduced-motion: reduce) { .tix[open], .tix[open]::backdrop, .tix.closing, .tix.closing::backdrop { animation: none; } }
 </style>
 </head>
 <body>
@@ -610,14 +633,47 @@
 <script>
 (function () {
   // ===== SITE CONFIG: paste the ticketing link here (Eventbrite, Luma, etc.) =====
-  var TICKET_URL = '';
+  var TICKET_URL = 'tickets.html';   // the three-way payment page (Dec 17, 2026); built by tools/build-pages.py
   if (TICKET_URL) {
     document.querySelectorAll('[data-tickets]').forEach(function (a) {
-      a.href = TICKET_URL; a.target = '_blank'; a.rel = 'noopener';
+      a.href = TICKET_URL;
       a.innerHTML = 'Buy tickets <span class="arr">&rarr;</span>';   // label is "Tickets coming soon" until the link exists
     });
     var bl = document.querySelector('.buylab'); if (bl) bl.textContent = 'GET TICKETS';
   }
+
+  // ---- tickets popup: every [data-tickets] button opens the three ways to pay (tickets.html stays as the no-script fallback) ----
+  var TICKET_OPTS = [
+    ['Pay with Credit Card', 'https://checkout.square.site/merchant/MLBTPGWGXWFQ3/checkout/EEKWIXOOVRX2FBENN62RDCIL'],
+    ['Pay with HW ID', 'https://docs.google.com/forms/d/e/1FAIpQLSeqC_R7eZuQzWXR0WNGf4TdF12-1137M-4U4_euRu71SjvRXg/viewform'],
+    ['HW Faculty/Staff', 'https://docs.google.com/forms/d/e/1FAIpQLScDv1038Rn1WmRzufsBUGuBR-7I25ZBAewjD2oISlVutrTdng/viewform']
+  ];
+  window.ngTickets = function () {
+    var d = document.getElementById('tix');
+    if (!d) {
+      d = document.createElement('dialog');
+      if (!d.showModal) return false;
+      d.id = 'tix'; d.className = 'tix'; d.tabIndex = -1; d.setAttribute('aria-labelledby', 'tix-h');
+      d.innerHTML = '<div class="in"><div class="hd"><div><h2 id="tix-h">Buy tickets</h2><p class="sub">Choose how you would like to pay.</p></div>' +
+        '<button class="x" type="button" aria-label="Close">&times;</button></div><div class="opts">' +
+        TICKET_OPTS.map(function (o) { return '<a class="opt" href="' + o[1] + '" target="_blank" rel="noopener"><span>' + o[0] + '</span><i aria-hidden="true">&rarr;</i></a>'; }).join('') +
+        '</div></div>';
+      document.body.appendChild(d);
+      var shut = function () {   // fade out, then close
+        if (d.classList.contains('closing')) return;
+        d.classList.add('closing');
+        setTimeout(function () { d.classList.remove('closing'); d.close(); }, 190);
+      };
+      d.querySelector('.x').addEventListener('click', shut);
+      d.addEventListener('click', function (e) { if (e.target === d) shut(); });   // click on the dimmed backdrop
+      d.addEventListener('cancel', function (e) { e.preventDefault(); shut(); });   // Esc
+    }
+    if (!d.open) { d.showModal(); d.querySelector('.opt').blur(); d.focus(); }
+    return true;
+  };
+  document.querySelectorAll('[data-tickets]').forEach(function (a) {
+    a.addEventListener('click', function (e) { if (window.ngTickets()) e.preventDefault(); });
+  });
 
   // ---- countdown ----
   var doors = new Date('2027-01-23T09:30:00-08:00');
@@ -768,7 +824,7 @@
   });
   window.addEventListener('click', function () {
     if (!hovering) return;
-    if (TICKET_URL) window.open(TICKET_URL, '_blank', 'noopener');
+    if (TICKET_URL) { if (!window.ngTickets()) window.location.href = TICKET_URL; }
     else document.getElementById('tickets').scrollIntoView({ behavior: 'smooth' });
   });
 
