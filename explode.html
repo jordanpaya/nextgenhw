@@ -501,7 +501,7 @@
   <div class="hero-when"><b>Sat, Jan 23, 2027</b><i></i>Starts 10 AM</div>
   <div class="hero-foot">
     <div class="hero-cta">
-      <a class="pill cta" href="https://instagram.com/hwnextgen" target="_blank" rel="noopener">Follow @hwnextgen <span class="arr">&rarr;</span></a>
+      <a class="pill cta" href="tickets.html" data-tickets>Buy tickets <span class="arr">&rarr;</span></a>
       <a class="pill ghost" href="speakers.html">Meet the speakers</a>
     </div>
   </div>
@@ -836,6 +836,10 @@
     return p * p * (3 - 2 * p);
   }
 
+  // invisible click target a little larger than the mark (covers the gaps between the strokes and a margin around it), Dec 17, 2026.
+  // Added after the reflection and the explode test read group.children, so neither picks it up.
+  var markHit = new THREE.Mesh(new THREE.BoxGeometry(121 * 1.24, 106.2 * 1.24, 18), new THREE.MeshBasicMaterial({ visible: false }));
+  group.add(markHit);
 
   function resize() {
     var w = hub.clientWidth, h = hub.clientHeight;
