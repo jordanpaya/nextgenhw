@@ -224,7 +224,7 @@ section.block + section.block { padding-top: 0; }
 .totop svg { width: 18px; height: 18px; transition: transform .3s ease; }
 .totop:hover svg { transform: translateY(-3px); }
 
-@media (max-width: 640px) { .locked > .lock:nth-child(n+6) { display: none; } }   /* phones: four cards plus one placeholder */   /* four across gets too narrow for the bio overlay */
+@media (max-width: 640px) { .locked > .lock:nth-child(n+7) { display: none; } }   /* phones: four cards plus one placeholder */   /* four across gets too narrow for the bio overlay */
 @media (max-width: 1100px) { .locked { grid-template-columns: 1fr 1fr; } }   /* three across is too narrow for a long bio here */
 @media (max-width: 960px) {
   .nav ul li.hm { display: none; }
