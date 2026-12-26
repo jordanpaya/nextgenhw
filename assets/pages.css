@@ -209,6 +209,7 @@ section.block + section.block { padding-top: 0; }
 .pfoot .lead { color: rgba(255,255,255,0.92); margin: 20px auto 0; }
 .pfoot .btns { margin-top: 44px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
 .pfoot .btns .pill { font-size: clamp(18px, 1.6vw, 24px); padding: clamp(18px, 1.6vw, 26px) clamp(34px, 3vw, 52px); }
+@media (max-width: 640px) { .pfoot .btns { gap: 12px; } .pfoot .btns .pill.ghost { font-size: 15.5px; padding: 15px 20px; } }   /* phones: Instagram and TikTok share one row (Dec 25, 2026) */
 .pfoot .links { margin-top: 22px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .glass { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #fff; font-weight: 600; font-size: 13px; padding: 10px 18px; border-radius: 999px;
   background: linear-gradient(145deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06)); border: 1px solid rgba(255,255,255,0.35); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
